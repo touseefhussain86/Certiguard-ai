@@ -1,0 +1,11 @@
+# CertiGuard AI - REST API dependencies (v5)
+# Install: pip install -r requirements-api.txt
+# Run:     uvicorn api:app --host 0.0.0.0 --port 8000
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+opencv-python>=4.8
+numpy>=1.24
+Pillow>=10.0
+PyMuPDF>=1.24
+requests>=2.31

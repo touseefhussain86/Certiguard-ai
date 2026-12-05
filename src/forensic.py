@@ -38,6 +38,44 @@ were set from measured distributions on the synthetic set (40 images),
 a harder synthetic set, and 4 real-world samples (2 genuine / 2 tampered:
 CBS pair + Coursera PDF / Canva-AI JPG). Real-world calibration rests on
 few samples - treat scores as assistive, not proof.
+
+v4.2 change (2026-12-05): PHOTO-class strong-signal floor. A WhatsApp-
+compressed copy of the Canva-AI tampered certificate scored 82.3
+"Likely Genuine" on the live app: WA recompression (resize to 1600px,
+JPEG ~q75, metadata stripped) homogenizes the ELA/noise traces the
+DIGITAL pathway relies on, and the richer palette after recompression
+(uniq 481) routes the image to PHOTO, where the one surviving signal -
+sharpness inconsistency (Edge=100, edited text rendered at a different
+effective sharpness) - carried only 0.08 weight and was averaged away.
+Measured genuine PHOTO-class images (CBS genuine photo + WhatsApp
+simulations of genuine samples) never exceed ~22 on any single signal,
+while both tampered PHOTO samples max out a signal (Edge=100). So in
+PHOTO class only, a single signal >= 85 now floors suspicion at 35
+(authenticity capped at 65 = "Suspicious - manual review", never
+"Likely Tampered" on one signal alone): overwhelming evidence in one
+channel cannot be diluted by averaging. The floor is PHOTO-only
+because SYNTHETIC-class genuine photo simulations legitimately reach
+ELA=100 / Edge=100 (measured) - genuine statistics differ by class,
+which is the premise of the v4 design. Trade-off: a genuine photo with
+extreme sharpness inconsistency (e.g. a tilted, half-blurred photo of
+a certificate) will land in "Suspicious" for manual review.
+
+v5 change (2026-12-05): two more strong-evidence floors, from test
+suite v2 (samples_hard2: 45 tampered + 35 genuine nastier variants;
+baseline catch 8/45, FP 0/35). (1) Copy-Move >= 85 floors suspicion
+at 35 in ALL classes: Copy-Move measures 0.0 on all 65 genuine test
+images, while seal-clone forgeries measure 100 - averaging had
+diluted them to authenticity 78 (missed). (2) SYNTHETIC-class Noise
+>= 50 floors suspicion at 35: genuine flat-block clusters measure
+<= 4 blocks (score <= 20); white-out text edits measure >= 12 blocks
+(score >= 60). Both floors cap at "Suspicious" (authenticity 65),
+never "Likely Tampered" on one signal alone. Types that remain
+undetectable on the synthetic pathway (measured, stated plainly):
+same-source splice, AI-region simulation, single-digit grade change,
+and any edit laundered through print-scan / WhatsApp / Telegram
+recompression - the transform erases the flat-patch trace. The
+issuer verification-link cross-check (src/verify.py) is the decisive
+layer for real documents carrying public verify codes.
 """
 import cv2
 import numpy as np
@@ -424,6 +462,40 @@ def analyze_document(image_bgr, image_bytes=None, source_info=None, auto_crop=Tr
     w_ela, w_cm, w_noise, w_edge, w_ai = CLASS_WEIGHTS[input_class]
     suspicion = (w_ela * ela_score + w_cm * cm_score + w_noise * noise_score
                  + w_edge * edge_score + w_ai * ai_score)
+    # v4.2 PHOTO-class strong-signal floor (see module docstring): in
+    # PHOTO class, genuine images measure <= ~22 on every signal, so a
+    # single signal >= 85 is overwhelming evidence that averaging must
+    # not dilute. Floors suspicion at 35 (authenticity <= 65).
+    signal_values = {"ELA": ela_score, "Copy-Move": cm_score, "Noise": noise_score,
+                     "Sharpness": edge_score, "AI/Editor": ai_score}
+    strongest_signal = max(signal_values, key=signal_values.get)
+    strong_floor_applied = False
+    if input_class == "PHOTO" and signal_values[strongest_signal] >= 85:
+        if suspicion < 35.0:
+            suspicion = 35.0
+            strong_floor_applied = True
+    # v5 strong-evidence floors (measured on main+hard+hard2, 65 genuine):
+    # Copy-Move is 0.0 on EVERY genuine image (repeated glyphs reach ~29
+    # pairs, inside the score's 30-pair dead zone), while seal-clone
+    # forgeries measure 100 (>=70 consistent-offset pairs). Weighted
+    # averaging diluted that to authenticity 78 (missed). A Copy-Move
+    # score >= 85 (>=64 pairs sharing one displacement) is a cloned
+    # region, not a capture artifact - floor suspicion at 35 in ALL
+    # classes (authenticity <= 65, "Suspicious", never "Tampered" alone).
+    if cm_score >= 85 and suspicion < 35.0:
+        suspicion = 35.0
+        strong_floor_applied = True
+        strongest_signal = "Copy-Move"
+    # SYNTHETIC-class Noise floor: genuine flat-block clusters measure
+    # <= 4 blocks (score <= 20, n=65 genuine incl. blurred/photo-sim
+    # variants); white-out text edits measure >= 12 blocks (score >= 60).
+    # Noise >= 50 (>= 10 contiguous flat blocks) is a white-out patch.
+    # SYNTHETIC only: PHOTO is covered by the any-signal floor above and
+    # DIGITAL noise is the local-inconsistency trio (different scale).
+    if input_class == "SYNTHETIC" and noise_score >= 50 and suspicion < 35.0:
+        suspicion = 35.0
+        strong_floor_applied = True
+        strongest_signal = "Noise"
     authenticity = float(np.clip(100 - suspicion, 0, 100))
     verdict = ("Likely Genuine" if authenticity >= 70 else
                "Suspicious - Manual Review Recommended" if authenticity >= 45 else "Likely Tampered")
@@ -444,6 +516,8 @@ def analyze_document(image_bgr, image_bytes=None, source_info=None, auto_crop=Tr
         "input_class": input_class, "class_features": class_feats,
         "document_cropped": cropped,
         "tamper_suspicion": round(float(suspicion), 2),
+        "strong_signal_floor": strong_floor_applied,
+        "strongest_signal": strongest_signal,
         "authenticity_score": round(authenticity, 2),
         "verdict": verdict,
     }

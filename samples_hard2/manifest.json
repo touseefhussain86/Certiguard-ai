@@ -1,0 +1,2396 @@
+{
+  "suite": "CertiGuard hard2 (v2)",
+  "seed_base": 77000,
+  "fonts": {
+    "serif": "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
+    "sans": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+  },
+  "fresh_names": [
+    "Hassan Raza",
+    "Mahnoor Fatima",
+    "Ahmed Raza",
+    "Zainab Tariq",
+    "Hamza Sheikh",
+    "Iqra Bibi",
+    "Shahid Mehmood",
+    "Areeba Khan",
+    "Danish Ali",
+    "Maryam Aslam",
+    "Waqas Ahmad",
+    "Sana Tariq"
+  ],
+  "fresh_courses": [
+    "Data Structures",
+    "Operating Systems",
+    "Database Systems",
+    "Computer Networks",
+    "Artificial Intelligence",
+    "Software Engineering"
+  ],
+  "composition": {
+    "tampered": {
+      "font_edit": 5,
+      "grade_change": 5,
+      "seal_clone": 5,
+      "ai_region": 5,
+      "splice": 5,
+      "print_scan": 5,
+      "whatsapp": 5,
+      "telegram": 5,
+      "screenshot": 5
+    },
+    "genuine": {
+      "print_scan": 5,
+      "whatsapp": 5,
+      "telegram": 5,
+      "screenshot": 5,
+      "photo": 5,
+      "recompressed": 5,
+      "resized": 5
+    },
+    "tampered_total": 45,
+    "genuine_total": 35
+  },
+  "pipeline": "tampered: base -> JPEG q90 roundtrip -> tamper -> [transform] -> save; genuine: base -> [transform] -> save (recompressed: q85 roundtrip -> q75)",
+  "notes": "WhatsApp resize is a no-op at 1400px (<=1600, never upscales): WA = PIL JPEG q70, no EXIF. Telegram resizes 1400->1280, PIL q82. Screenshot scales by nn: 01=0.6x, 02=1.4x, 03=0.6x, 04=1.4x, 05=0.6x (both genuine and tampered).",
+  "records": [
+    {
+      "file": "samples_hard2/tampered/h2_font_edit_01.jpg",
+      "label": 1,
+      "type": "font_edit",
+      "seed": 77017,
+      "base": {
+        "name": "Iqra Bibi",
+        "roll": "CS-2024-892",
+        "marks": "80",
+        "grade": "B",
+        "course": "Software Engineering",
+        "cert_seed": 77017
+      },
+      "detail": {
+        "target": "name",
+        "renderer": "PIL:DejaVuSerif.ttf",
+        "old": "Iqra Bibi",
+        "new": "Shahid Mehmood"
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_font_edit_02.jpg",
+      "label": 1,
+      "type": "font_edit",
+      "seed": 77034,
+      "base": {
+        "name": "Mahnoor Fatima",
+        "roll": "CS-2024-445",
+        "marks": "69",
+        "grade": "C",
+        "course": "Data Structures",
+        "cert_seed": 77034
+      },
+      "detail": {
+        "target": "marks",
+        "renderer": "PIL:DejaVuSans.ttf",
+        "old": "69",
+        "new": "84"
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_font_edit_03.jpg",
+      "label": 1,
+      "type": "font_edit",
+      "seed": 77051,
+      "base": {
+        "name": "Mahnoor Fatima",
+        "roll": "CS-2024-349",
+        "marks": "88",
+        "grade": "A",
+        "course": "Operating Systems",
+        "cert_seed": 77051
+      },
+      "detail": {
+        "target": "name",
+        "renderer": "PIL:DejaVuSerif.ttf",
+        "old": "Mahnoor Fatima",
+        "new": "Maryam Aslam"
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_font_edit_04.jpg",
+      "label": 1,
+      "type": "font_edit",
+      "seed": 77068,
+      "base": {
+        "name": "Mahnoor Fatima",
+        "roll": "CS-2024-276",
+        "marks": "94",
+        "grade": "A",
+        "course": "Data Structures",
+        "cert_seed": 77068
+      },
+      "detail": {
+        "target": "marks",
+        "renderer": "PIL:DejaVuSans.ttf",
+        "old": "94",
+        "new": "99"
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_font_edit_05.jpg",
+      "label": 1,
+      "type": "font_edit",
+      "seed": 77085,
+      "base": {
+        "name": "Waqas Ahmad",
+        "roll": "CS-2024-406",
+        "marks": "74",
+        "grade": "B",
+        "course": "Database Systems",
+        "cert_seed": 77085
+      },
+      "detail": {
+        "target": "name",
+        "renderer": "PIL:DejaVuSerif.ttf",
+        "old": "Waqas Ahmad",
+        "new": "Mahnoor Fatima"
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_grade_change_01.jpg",
+      "label": 1,
+      "type": "grade_change",
+      "seed": 78017,
+      "base": {
+        "name": "Shahid Mehmood",
+        "roll": "CS-2024-454",
+        "marks": "72",
+        "grade": "B",
+        "course": "Software Engineering",
+        "cert_seed": 78017
+      },
+      "detail": {
+        "mode": "marks_digit",
+        "old": "72",
+        "new": "92",
+        "digit_pos": 0,
+        "renderer": "cv2:HersheySimplex(same-style)"
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_grade_change_02.jpg",
+      "label": 1,
+      "type": "grade_change",
+      "seed": 78034,
+      "base": {
+        "name": "Hassan Raza",
+        "roll": "CS-2024-522",
+        "marks": "64",
+        "grade": "C",
+        "course": "Computer Networks",
+        "cert_seed": 78034
+      },
+      "detail": {
+        "mode": "grade_letter",
+        "old": "C",
+        "new": "A",
+        "renderer": "cv2:HersheySimplex(same-style)"
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_grade_change_03.jpg",
+      "label": 1,
+      "type": "grade_change",
+      "seed": 78051,
+      "base": {
+        "name": "Shahid Mehmood",
+        "roll": "CS-2024-784",
+        "marks": "92",
+        "grade": "A",
+        "course": "Artificial Intelligence",
+        "cert_seed": 78051
+      },
+      "detail": {
+        "mode": "marks_digit",
+        "old": "92",
+        "new": "95",
+        "digit_pos": 1,
+        "renderer": "cv2:HersheySimplex(same-style)"
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_grade_change_04.jpg",
+      "label": 1,
+      "type": "grade_change",
+      "seed": 78068,
+      "base": {
+        "name": "Danish Ali",
+        "roll": "CS-2024-068",
+        "marks": "81",
+        "grade": "B",
+        "course": "Artificial Intelligence",
+        "cert_seed": 78068
+      },
+      "detail": {
+        "mode": "grade_letter",
+        "old": "B",
+        "new": "A",
+        "renderer": "cv2:HersheySimplex(same-style)"
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_grade_change_05.jpg",
+      "label": 1,
+      "type": "grade_change",
+      "seed": 78085,
+      "base": {
+        "name": "Mahnoor Fatima",
+        "roll": "CS-2024-389",
+        "marks": "55",
+        "grade": "C",
+        "course": "Operating Systems",
+        "cert_seed": 78085
+      },
+      "detail": {
+        "mode": "marks_digit",
+        "old": "55",
+        "new": "95",
+        "digit_pos": 0,
+        "renderer": "cv2:HersheySimplex(same-style)"
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_seal_clone_01.jpg",
+      "label": 1,
+      "type": "seal_clone",
+      "seed": 79017,
+      "base": {
+        "name": "Shahid Mehmood",
+        "roll": "CS-2024-154",
+        "marks": "93",
+        "grade": "A",
+        "course": "Operating Systems",
+        "cert_seed": 79017
+      },
+      "detail": {
+        "mode": "seal",
+        "src": [
+          145,
+          725,
+          315,
+          895
+        ],
+        "dst_xy": [
+          1085,
+          725
+        ]
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_seal_clone_02.jpg",
+      "label": 1,
+      "type": "seal_clone",
+      "seed": 79034,
+      "base": {
+        "name": "Mahnoor Fatima",
+        "roll": "CS-2024-607",
+        "marks": "92",
+        "grade": "A",
+        "course": "Artificial Intelligence",
+        "cert_seed": 79034
+      },
+      "detail": {
+        "mode": "seal",
+        "src": [
+          145,
+          725,
+          315,
+          895
+        ],
+        "dst_xy": [
+          1100,
+          120
+        ]
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_seal_clone_03.jpg",
+      "label": 1,
+      "type": "seal_clone",
+      "seed": 79051,
+      "base": {
+        "name": "Danish Ali",
+        "roll": "CS-2024-274",
+        "marks": "55",
+        "grade": "C",
+        "course": "Database Systems",
+        "cert_seed": 79051
+      },
+      "detail": {
+        "mode": "seal",
+        "src": [
+          145,
+          725,
+          315,
+          895
+        ],
+        "dst_xy": [
+          1050,
+          450
+        ]
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_seal_clone_04.jpg",
+      "label": 1,
+      "type": "seal_clone",
+      "seed": 79068,
+      "base": {
+        "name": "Maryam Aslam",
+        "roll": "CS-2024-120",
+        "marks": "84",
+        "grade": "B",
+        "course": "Database Systems",
+        "cert_seed": 79068
+      },
+      "detail": {
+        "mode": "signature",
+        "src": [
+          940,
+          800,
+          1260,
+          890
+        ],
+        "dst_xy": [
+          480,
+          880
+        ]
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_seal_clone_05.jpg",
+      "label": 1,
+      "type": "seal_clone",
+      "seed": 79085,
+      "base": {
+        "name": "Mahnoor Fatima",
+        "roll": "CS-2024-670",
+        "marks": "84",
+        "grade": "B",
+        "course": "Computer Networks",
+        "cert_seed": 79085
+      },
+      "detail": {
+        "mode": "signature",
+        "src": [
+          940,
+          800,
+          1260,
+          890
+        ],
+        "dst_xy": [
+          100,
+          880
+        ]
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_ai_region_01.jpg",
+      "label": 1,
+      "type": "ai_region",
+      "seed": 80017,
+      "base": {
+        "name": "Areeba Khan",
+        "roll": "CS-2024-314",
+        "marks": "83",
+        "grade": "B",
+        "course": "Software Engineering",
+        "cert_seed": 80017
+      },
+      "detail": {
+        "target": "name",
+        "old": "Areeba Khan",
+        "new": "Sana Tariq",
+        "renderer": "PIL:DejaVuSerif.ttf",
+        "inpaint": "cv2.INPAINT_TELEA r=6, text-pixel mask dilated x2",
+        "post": "noise sigma=3.0 + unsharp(1.4/-0.4, blur 3x3)"
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_ai_region_02.jpg",
+      "label": 1,
+      "type": "ai_region",
+      "seed": 80034,
+      "base": {
+        "name": "Sana Tariq",
+        "roll": "CS-2024-266",
+        "marks": "55",
+        "grade": "C",
+        "course": "Database Systems",
+        "cert_seed": 80034
+      },
+      "detail": {
+        "target": "marks",
+        "old": "55",
+        "new": "69",
+        "renderer": "PIL:DejaVuSans.ttf",
+        "inpaint": "cv2.INPAINT_TELEA r=6, text-pixel mask dilated x2",
+        "post": "noise sigma=3.0 + unsharp(1.4/-0.4, blur 3x3)"
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_ai_region_03.jpg",
+      "label": 1,
+      "type": "ai_region",
+      "seed": 80051,
+      "base": {
+        "name": "Maryam Aslam",
+        "roll": "CS-2024-376",
+        "marks": "81",
+        "grade": "B",
+        "course": "Artificial Intelligence",
+        "cert_seed": 80051
+      },
+      "detail": {
+        "target": "name",
+        "old": "Maryam Aslam",
+        "new": "Danish Ali",
+        "renderer": "PIL:DejaVuSerif.ttf",
+        "inpaint": "cv2.INPAINT_TELEA r=6, text-pixel mask dilated x2",
+        "post": "noise sigma=3.0 + unsharp(1.4/-0.4, blur 3x3)"
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_ai_region_04.jpg",
+      "label": 1,
+      "type": "ai_region",
+      "seed": 80068,
+      "base": {
+        "name": "Hassan Raza",
+        "roll": "CS-2024-214",
+        "marks": "95",
+        "grade": "A",
+        "course": "Computer Networks",
+        "cert_seed": 80068
+      },
+      "detail": {
+        "target": "marks",
+        "old": "95",
+        "new": "99",
+        "renderer": "PIL:DejaVuSans.ttf",
+        "inpaint": "cv2.INPAINT_TELEA r=6, text-pixel mask dilated x2",
+        "post": "noise sigma=3.0 + unsharp(1.4/-0.4, blur 3x3)"
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_ai_region_05.jpg",
+      "label": 1,
+      "type": "ai_region",
+      "seed": 80085,
+      "base": {
+        "name": "Danish Ali",
+        "roll": "CS-2024-291",
+        "marks": "69",
+        "grade": "C",
+        "course": "Computer Networks",
+        "cert_seed": 80085
+      },
+      "detail": {
+        "target": "name",
+        "old": "Danish Ali",
+        "new": "Hassan Raza",
+        "renderer": "PIL:DejaVuSerif.ttf",
+        "inpaint": "cv2.INPAINT_TELEA r=6, text-pixel mask dilated x2",
+        "post": "noise sigma=3.0 + unsharp(1.4/-0.4, blur 3x3)"
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_splice_01.jpg",
+      "label": 1,
+      "type": "splice",
+      "seed": 81017,
+      "base": {
+        "name": "Maryam Aslam",
+        "roll": "CS-2024-833",
+        "marks": "80",
+        "grade": "B",
+        "course": "Software Engineering",
+        "cert_seed": 81017
+      },
+      "detail": {
+        "region": "name",
+        "box": [
+          465,
+          370,
+          985,
+          435
+        ],
+        "donor": {
+          "name": "Shahid Mehmood",
+          "roll": "CS-2024-886",
+          "marks": "59",
+          "grade": "C",
+          "course": "Database Systems",
+          "cert_seed": 981017
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_splice_02.jpg",
+      "label": 1,
+      "type": "splice",
+      "seed": 81034,
+      "base": {
+        "name": "Danish Ali",
+        "roll": "CS-2024-861",
+        "marks": "75",
+        "grade": "B",
+        "course": "Artificial Intelligence",
+        "cert_seed": 81034
+      },
+      "detail": {
+        "region": "name",
+        "box": [
+          465,
+          370,
+          985,
+          435
+        ],
+        "donor": {
+          "name": "Shahid Mehmood",
+          "roll": "CS-2024-179",
+          "marks": "77",
+          "grade": "B",
+          "course": "Database Systems",
+          "cert_seed": 981034
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_splice_03.jpg",
+      "label": 1,
+      "type": "splice",
+      "seed": 81051,
+      "base": {
+        "name": "Hassan Raza",
+        "roll": "CS-2024-206",
+        "marks": "78",
+        "grade": "B",
+        "course": "Artificial Intelligence",
+        "cert_seed": 81051
+      },
+      "detail": {
+        "region": "name",
+        "box": [
+          465,
+          370,
+          985,
+          435
+        ],
+        "donor": {
+          "name": "Shahid Mehmood",
+          "roll": "CS-2024-825",
+          "marks": "76",
+          "grade": "B",
+          "course": "Software Engineering",
+          "cert_seed": 981051
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_splice_04.jpg",
+      "label": 1,
+      "type": "splice",
+      "seed": 81068,
+      "base": {
+        "name": "Hamza Sheikh",
+        "roll": "CS-2024-241",
+        "marks": "58",
+        "grade": "C",
+        "course": "Computer Networks",
+        "cert_seed": 81068
+      },
+      "detail": {
+        "region": "marks",
+        "box": [
+          490,
+          640,
+          925,
+          695
+        ],
+        "donor": {
+          "name": "Areeba Khan",
+          "roll": "CS-2024-085",
+          "marks": "74",
+          "grade": "B",
+          "course": "Computer Networks",
+          "cert_seed": 981068
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_splice_05.jpg",
+      "label": 1,
+      "type": "splice",
+      "seed": 81085,
+      "base": {
+        "name": "Maryam Aslam",
+        "roll": "CS-2024-376",
+        "marks": "83",
+        "grade": "B",
+        "course": "Data Structures",
+        "cert_seed": 81085
+      },
+      "detail": {
+        "region": "marks",
+        "box": [
+          490,
+          640,
+          925,
+          695
+        ],
+        "donor": {
+          "name": "Mahnoor Fatima",
+          "roll": "CS-2024-497",
+          "marks": "64",
+          "grade": "C",
+          "course": "Data Structures",
+          "cert_seed": 981085
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_print_scan_01.jpg",
+      "label": 1,
+      "type": "print_scan",
+      "seed": 82017,
+      "base": {
+        "name": "Sana Tariq",
+        "roll": "CS-2024-543",
+        "marks": "79",
+        "grade": "B",
+        "course": "Artificial Intelligence",
+        "cert_seed": 82017
+      },
+      "detail": {
+        "font_edit": {
+          "target": "name",
+          "renderer": "PIL:DejaVuSerif.ttf",
+          "old": "Sana Tariq",
+          "new": "Shahid Mehmood"
+        },
+        "transform": {
+          "angle_deg": -1.21,
+          "noise_sigma": 4.5,
+          "gradient": "0.85->1.05 across width"
+        }
+      },
+      "save_quality": 80,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_print_scan_02.jpg",
+      "label": 1,
+      "type": "print_scan",
+      "seed": 82034,
+      "base": {
+        "name": "Shahid Mehmood",
+        "roll": "CS-2024-859",
+        "marks": "65",
+        "grade": "C",
+        "course": "Operating Systems",
+        "cert_seed": 82034
+      },
+      "detail": {
+        "font_edit": {
+          "target": "marks",
+          "renderer": "PIL:DejaVuSans.ttf",
+          "old": "65",
+          "new": "75"
+        },
+        "transform": {
+          "angle_deg": 0.78,
+          "noise_sigma": 4.5,
+          "gradient": "0.85->1.05 across width"
+        }
+      },
+      "save_quality": 80,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_print_scan_03.jpg",
+      "label": 1,
+      "type": "print_scan",
+      "seed": 82051,
+      "base": {
+        "name": "Hamza Sheikh",
+        "roll": "CS-2024-652",
+        "marks": "62",
+        "grade": "C",
+        "course": "Data Structures",
+        "cert_seed": 82051
+      },
+      "detail": {
+        "font_edit": {
+          "target": "name",
+          "renderer": "PIL:DejaVuSerif.ttf",
+          "old": "Hamza Sheikh",
+          "new": "Sana Tariq"
+        },
+        "transform": {
+          "angle_deg": -1.46,
+          "noise_sigma": 4.5,
+          "gradient": "0.85->1.05 across width"
+        }
+      },
+      "save_quality": 80,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_print_scan_04.jpg",
+      "label": 1,
+      "type": "print_scan",
+      "seed": 82068,
+      "base": {
+        "name": "Hassan Raza",
+        "roll": "CS-2024-031",
+        "marks": "60",
+        "grade": "C",
+        "course": "Data Structures",
+        "cert_seed": 82068
+      },
+      "detail": {
+        "font_edit": {
+          "target": "marks",
+          "renderer": "PIL:DejaVuSans.ttf",
+          "old": "60",
+          "new": "79"
+        },
+        "transform": {
+          "angle_deg": -0.88,
+          "noise_sigma": 4.5,
+          "gradient": "0.85->1.05 across width"
+        }
+      },
+      "save_quality": 80,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_print_scan_05.jpg",
+      "label": 1,
+      "type": "print_scan",
+      "seed": 82085,
+      "base": {
+        "name": "Mahnoor Fatima",
+        "roll": "CS-2024-289",
+        "marks": "79",
+        "grade": "B",
+        "course": "Operating Systems",
+        "cert_seed": 82085
+      },
+      "detail": {
+        "font_edit": {
+          "target": "name",
+          "renderer": "PIL:DejaVuSerif.ttf",
+          "old": "Mahnoor Fatima",
+          "new": "Hassan Raza"
+        },
+        "transform": {
+          "angle_deg": 1.07,
+          "noise_sigma": 4.5,
+          "gradient": "0.85->1.05 across width"
+        }
+      },
+      "save_quality": 80,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_whatsapp_01.jpg",
+      "label": 1,
+      "type": "whatsapp",
+      "seed": 83017,
+      "base": {
+        "name": "Waqas Ahmad",
+        "roll": "CS-2024-028",
+        "marks": "64",
+        "grade": "C",
+        "course": "Software Engineering",
+        "cert_seed": 83017
+      },
+      "detail": {
+        "font_edit": {
+          "target": "name",
+          "renderer": "PIL:DejaVuSerif.ttf",
+          "old": "Waqas Ahmad",
+          "new": "Maryam Aslam"
+        },
+        "transform": {
+          "max_edge": 1600,
+          "scale_applied": 1.0
+        }
+      },
+      "save_quality": 70,
+      "saver": "pil",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_whatsapp_02.jpg",
+      "label": 1,
+      "type": "whatsapp",
+      "seed": 83034,
+      "base": {
+        "name": "Iqra Bibi",
+        "roll": "CS-2024-228",
+        "marks": "59",
+        "grade": "C",
+        "course": "Database Systems",
+        "cert_seed": 83034
+      },
+      "detail": {
+        "font_edit": {
+          "target": "marks",
+          "renderer": "PIL:DejaVuSans.ttf",
+          "old": "59",
+          "new": "77"
+        },
+        "transform": {
+          "max_edge": 1600,
+          "scale_applied": 1.0
+        }
+      },
+      "save_quality": 70,
+      "saver": "pil",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_whatsapp_03.jpg",
+      "label": 1,
+      "type": "whatsapp",
+      "seed": 83051,
+      "base": {
+        "name": "Ahmed Raza",
+        "roll": "CS-2024-719",
+        "marks": "86",
+        "grade": "A",
+        "course": "Operating Systems",
+        "cert_seed": 83051
+      },
+      "detail": {
+        "font_edit": {
+          "target": "name",
+          "renderer": "PIL:DejaVuSerif.ttf",
+          "old": "Ahmed Raza",
+          "new": "Waqas Ahmad"
+        },
+        "transform": {
+          "max_edge": 1600,
+          "scale_applied": 1.0
+        }
+      },
+      "save_quality": 70,
+      "saver": "pil",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_whatsapp_04.jpg",
+      "label": 1,
+      "type": "whatsapp",
+      "seed": 83068,
+      "base": {
+        "name": "Waqas Ahmad",
+        "roll": "CS-2024-534",
+        "marks": "87",
+        "grade": "A",
+        "course": "Data Structures",
+        "cert_seed": 83068
+      },
+      "detail": {
+        "font_edit": {
+          "target": "marks",
+          "renderer": "PIL:DejaVuSans.ttf",
+          "old": "87",
+          "new": "99"
+        },
+        "transform": {
+          "max_edge": 1600,
+          "scale_applied": 1.0
+        }
+      },
+      "save_quality": 70,
+      "saver": "pil",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_whatsapp_05.jpg",
+      "label": 1,
+      "type": "whatsapp",
+      "seed": 83085,
+      "base": {
+        "name": "Maryam Aslam",
+        "roll": "CS-2024-297",
+        "marks": "81",
+        "grade": "B",
+        "course": "Operating Systems",
+        "cert_seed": 83085
+      },
+      "detail": {
+        "font_edit": {
+          "target": "name",
+          "renderer": "PIL:DejaVuSerif.ttf",
+          "old": "Maryam Aslam",
+          "new": "Mahnoor Fatima"
+        },
+        "transform": {
+          "max_edge": 1600,
+          "scale_applied": 1.0
+        }
+      },
+      "save_quality": 70,
+      "saver": "pil",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_telegram_01.jpg",
+      "label": 1,
+      "type": "telegram",
+      "seed": 84017,
+      "base": {
+        "name": "Hassan Raza",
+        "roll": "CS-2024-112",
+        "marks": "65",
+        "grade": "C",
+        "course": "Operating Systems",
+        "cert_seed": 84017
+      },
+      "detail": {
+        "font_edit": {
+          "target": "name",
+          "renderer": "PIL:DejaVuSerif.ttf",
+          "old": "Hassan Raza",
+          "new": "Mahnoor Fatima"
+        },
+        "transform": {
+          "max_edge": 1280,
+          "scale_applied": 0.9143
+        }
+      },
+      "save_quality": 82,
+      "saver": "pil",
+      "shape_hw": [
+        914,
+        1280
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_telegram_02.jpg",
+      "label": 1,
+      "type": "telegram",
+      "seed": 84034,
+      "base": {
+        "name": "Areeba Khan",
+        "roll": "CS-2024-023",
+        "marks": "73",
+        "grade": "B",
+        "course": "Artificial Intelligence",
+        "cert_seed": 84034
+      },
+      "detail": {
+        "font_edit": {
+          "target": "marks",
+          "renderer": "PIL:DejaVuSans.ttf",
+          "old": "73",
+          "new": "93"
+        },
+        "transform": {
+          "max_edge": 1280,
+          "scale_applied": 0.9143
+        }
+      },
+      "save_quality": 82,
+      "saver": "pil",
+      "shape_hw": [
+        914,
+        1280
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_telegram_03.jpg",
+      "label": 1,
+      "type": "telegram",
+      "seed": 84051,
+      "base": {
+        "name": "Sana Tariq",
+        "roll": "CS-2024-661",
+        "marks": "92",
+        "grade": "A",
+        "course": "Artificial Intelligence",
+        "cert_seed": 84051
+      },
+      "detail": {
+        "font_edit": {
+          "target": "name",
+          "renderer": "PIL:DejaVuSerif.ttf",
+          "old": "Sana Tariq",
+          "new": "Waqas Ahmad"
+        },
+        "transform": {
+          "max_edge": 1280,
+          "scale_applied": 0.9143
+        }
+      },
+      "save_quality": 82,
+      "saver": "pil",
+      "shape_hw": [
+        914,
+        1280
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_telegram_04.jpg",
+      "label": 1,
+      "type": "telegram",
+      "seed": 84068,
+      "base": {
+        "name": "Maryam Aslam",
+        "roll": "CS-2024-851",
+        "marks": "89",
+        "grade": "A",
+        "course": "Artificial Intelligence",
+        "cert_seed": 84068
+      },
+      "detail": {
+        "font_edit": {
+          "target": "marks",
+          "renderer": "PIL:DejaVuSans.ttf",
+          "old": "89",
+          "new": "97"
+        },
+        "transform": {
+          "max_edge": 1280,
+          "scale_applied": 0.9143
+        }
+      },
+      "save_quality": 82,
+      "saver": "pil",
+      "shape_hw": [
+        914,
+        1280
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_telegram_05.jpg",
+      "label": 1,
+      "type": "telegram",
+      "seed": 84085,
+      "base": {
+        "name": "Danish Ali",
+        "roll": "CS-2024-463",
+        "marks": "82",
+        "grade": "B",
+        "course": "Software Engineering",
+        "cert_seed": 84085
+      },
+      "detail": {
+        "font_edit": {
+          "target": "name",
+          "renderer": "PIL:DejaVuSerif.ttf",
+          "old": "Danish Ali",
+          "new": "Maryam Aslam"
+        },
+        "transform": {
+          "max_edge": 1280,
+          "scale_applied": 0.9143
+        }
+      },
+      "save_quality": 82,
+      "saver": "pil",
+      "shape_hw": [
+        914,
+        1280
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_screenshot_01.jpg",
+      "label": 1,
+      "type": "screenshot",
+      "seed": 85017,
+      "base": {
+        "name": "Danish Ali",
+        "roll": "CS-2024-589",
+        "marks": "75",
+        "grade": "B",
+        "course": "Data Structures",
+        "cert_seed": 85017
+      },
+      "detail": {
+        "font_edit": {
+          "target": "name",
+          "renderer": "PIL:DejaVuSerif.ttf",
+          "old": "Danish Ali",
+          "new": "Hamza Sheikh"
+        },
+        "transform": {
+          "scale": 0.6,
+          "margin_xy": [
+            50,
+            100
+          ],
+          "canvas": "white 255"
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        800,
+        940
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_screenshot_02.jpg",
+      "label": 1,
+      "type": "screenshot",
+      "seed": 85034,
+      "base": {
+        "name": "Shahid Mehmood",
+        "roll": "CS-2024-920",
+        "marks": "59",
+        "grade": "C",
+        "course": "Software Engineering",
+        "cert_seed": 85034
+      },
+      "detail": {
+        "font_edit": {
+          "target": "marks",
+          "renderer": "PIL:DejaVuSans.ttf",
+          "old": "59",
+          "new": "69"
+        },
+        "transform": {
+          "scale": 1.4,
+          "margin_xy": [
+            50,
+            100
+          ],
+          "canvas": "white 255"
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1600,
+        2060
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_screenshot_03.jpg",
+      "label": 1,
+      "type": "screenshot",
+      "seed": 85051,
+      "base": {
+        "name": "Zainab Tariq",
+        "roll": "CS-2024-746",
+        "marks": "68",
+        "grade": "C",
+        "course": "Operating Systems",
+        "cert_seed": 85051
+      },
+      "detail": {
+        "font_edit": {
+          "target": "name",
+          "renderer": "PIL:DejaVuSerif.ttf",
+          "old": "Zainab Tariq",
+          "new": "Danish Ali"
+        },
+        "transform": {
+          "scale": 0.6,
+          "margin_xy": [
+            50,
+            100
+          ],
+          "canvas": "white 255"
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        800,
+        940
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_screenshot_04.jpg",
+      "label": 1,
+      "type": "screenshot",
+      "seed": 85068,
+      "base": {
+        "name": "Ahmed Raza",
+        "roll": "CS-2024-369",
+        "marks": "63",
+        "grade": "C",
+        "course": "Software Engineering",
+        "cert_seed": 85068
+      },
+      "detail": {
+        "font_edit": {
+          "target": "marks",
+          "renderer": "PIL:DejaVuSans.ttf",
+          "old": "63",
+          "new": "72"
+        },
+        "transform": {
+          "scale": 1.4,
+          "margin_xy": [
+            50,
+            100
+          ],
+          "canvas": "white 255"
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1600,
+        2060
+      ]
+    },
+    {
+      "file": "samples_hard2/tampered/h2_screenshot_05.jpg",
+      "label": 1,
+      "type": "screenshot",
+      "seed": 85085,
+      "base": {
+        "name": "Areeba Khan",
+        "roll": "CS-2024-861",
+        "marks": "82",
+        "grade": "B",
+        "course": "Artificial Intelligence",
+        "cert_seed": 85085
+      },
+      "detail": {
+        "font_edit": {
+          "target": "name",
+          "renderer": "PIL:DejaVuSerif.ttf",
+          "old": "Areeba Khan",
+          "new": "Mahnoor Fatima"
+        },
+        "transform": {
+          "scale": 0.6,
+          "margin_xy": [
+            50,
+            100
+          ],
+          "canvas": "white 255"
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        800,
+        940
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_print_scan_01.jpg",
+      "label": 0,
+      "type": "print_scan",
+      "seed": 577017,
+      "base": {
+        "name": "Hassan Raza",
+        "roll": "CS-2024-044",
+        "marks": "95",
+        "grade": "A",
+        "course": "Operating Systems",
+        "cert_seed": 577017
+      },
+      "detail": {
+        "transform": {
+          "angle_deg": 0.02,
+          "noise_sigma": 4.5,
+          "gradient": "0.85->1.05 across width"
+        }
+      },
+      "save_quality": 80,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_print_scan_02.jpg",
+      "label": 0,
+      "type": "print_scan",
+      "seed": 577034,
+      "base": {
+        "name": "Zainab Tariq",
+        "roll": "CS-2024-757",
+        "marks": "82",
+        "grade": "B",
+        "course": "Operating Systems",
+        "cert_seed": 577034
+      },
+      "detail": {
+        "transform": {
+          "angle_deg": 1.22,
+          "noise_sigma": 4.5,
+          "gradient": "0.85->1.05 across width"
+        }
+      },
+      "save_quality": 80,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_print_scan_03.jpg",
+      "label": 0,
+      "type": "print_scan",
+      "seed": 577051,
+      "base": {
+        "name": "Waqas Ahmad",
+        "roll": "CS-2024-133",
+        "marks": "68",
+        "grade": "C",
+        "course": "Software Engineering",
+        "cert_seed": 577051
+      },
+      "detail": {
+        "transform": {
+          "angle_deg": -1.35,
+          "noise_sigma": 4.5,
+          "gradient": "0.85->1.05 across width"
+        }
+      },
+      "save_quality": 80,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_print_scan_04.jpg",
+      "label": 0,
+      "type": "print_scan",
+      "seed": 577068,
+      "base": {
+        "name": "Zainab Tariq",
+        "roll": "CS-2024-140",
+        "marks": "71",
+        "grade": "B",
+        "course": "Data Structures",
+        "cert_seed": 577068
+      },
+      "detail": {
+        "transform": {
+          "angle_deg": 0.27,
+          "noise_sigma": 4.5,
+          "gradient": "0.85->1.05 across width"
+        }
+      },
+      "save_quality": 80,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_print_scan_05.jpg",
+      "label": 0,
+      "type": "print_scan",
+      "seed": 577085,
+      "base": {
+        "name": "Shahid Mehmood",
+        "roll": "CS-2024-351",
+        "marks": "66",
+        "grade": "C",
+        "course": "Data Structures",
+        "cert_seed": 577085
+      },
+      "detail": {
+        "transform": {
+          "angle_deg": 1.33,
+          "noise_sigma": 4.5,
+          "gradient": "0.85->1.05 across width"
+        }
+      },
+      "save_quality": 80,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_whatsapp_01.jpg",
+      "label": 0,
+      "type": "whatsapp",
+      "seed": 578017,
+      "base": {
+        "name": "Ahmed Raza",
+        "roll": "CS-2024-832",
+        "marks": "87",
+        "grade": "A",
+        "course": "Data Structures",
+        "cert_seed": 578017
+      },
+      "detail": {
+        "transform": {
+          "max_edge": 1600,
+          "scale_applied": 1.0
+        }
+      },
+      "save_quality": 70,
+      "saver": "pil",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_whatsapp_02.jpg",
+      "label": 0,
+      "type": "whatsapp",
+      "seed": 578034,
+      "base": {
+        "name": "Sana Tariq",
+        "roll": "CS-2024-852",
+        "marks": "70",
+        "grade": "B",
+        "course": "Operating Systems",
+        "cert_seed": 578034
+      },
+      "detail": {
+        "transform": {
+          "max_edge": 1600,
+          "scale_applied": 1.0
+        }
+      },
+      "save_quality": 70,
+      "saver": "pil",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_whatsapp_03.jpg",
+      "label": 0,
+      "type": "whatsapp",
+      "seed": 578051,
+      "base": {
+        "name": "Zainab Tariq",
+        "roll": "CS-2024-026",
+        "marks": "63",
+        "grade": "C",
+        "course": "Artificial Intelligence",
+        "cert_seed": 578051
+      },
+      "detail": {
+        "transform": {
+          "max_edge": 1600,
+          "scale_applied": 1.0
+        }
+      },
+      "save_quality": 70,
+      "saver": "pil",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_whatsapp_04.jpg",
+      "label": 0,
+      "type": "whatsapp",
+      "seed": 578068,
+      "base": {
+        "name": "Maryam Aslam",
+        "roll": "CS-2024-175",
+        "marks": "93",
+        "grade": "A",
+        "course": "Artificial Intelligence",
+        "cert_seed": 578068
+      },
+      "detail": {
+        "transform": {
+          "max_edge": 1600,
+          "scale_applied": 1.0
+        }
+      },
+      "save_quality": 70,
+      "saver": "pil",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_whatsapp_05.jpg",
+      "label": 0,
+      "type": "whatsapp",
+      "seed": 578085,
+      "base": {
+        "name": "Mahnoor Fatima",
+        "roll": "CS-2024-830",
+        "marks": "66",
+        "grade": "C",
+        "course": "Operating Systems",
+        "cert_seed": 578085
+      },
+      "detail": {
+        "transform": {
+          "max_edge": 1600,
+          "scale_applied": 1.0
+        }
+      },
+      "save_quality": 70,
+      "saver": "pil",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_telegram_01.jpg",
+      "label": 0,
+      "type": "telegram",
+      "seed": 579017,
+      "base": {
+        "name": "Danish Ali",
+        "roll": "CS-2024-253",
+        "marks": "76",
+        "grade": "B",
+        "course": "Database Systems",
+        "cert_seed": 579017
+      },
+      "detail": {
+        "transform": {
+          "max_edge": 1280,
+          "scale_applied": 0.9143
+        }
+      },
+      "save_quality": 82,
+      "saver": "pil",
+      "shape_hw": [
+        914,
+        1280
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_telegram_02.jpg",
+      "label": 0,
+      "type": "telegram",
+      "seed": 579034,
+      "base": {
+        "name": "Danish Ali",
+        "roll": "CS-2024-777",
+        "marks": "77",
+        "grade": "B",
+        "course": "Computer Networks",
+        "cert_seed": 579034
+      },
+      "detail": {
+        "transform": {
+          "max_edge": 1280,
+          "scale_applied": 0.9143
+        }
+      },
+      "save_quality": 82,
+      "saver": "pil",
+      "shape_hw": [
+        914,
+        1280
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_telegram_03.jpg",
+      "label": 0,
+      "type": "telegram",
+      "seed": 579051,
+      "base": {
+        "name": "Mahnoor Fatima",
+        "roll": "CS-2024-210",
+        "marks": "89",
+        "grade": "A",
+        "course": "Database Systems",
+        "cert_seed": 579051
+      },
+      "detail": {
+        "transform": {
+          "max_edge": 1280,
+          "scale_applied": 0.9143
+        }
+      },
+      "save_quality": 82,
+      "saver": "pil",
+      "shape_hw": [
+        914,
+        1280
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_telegram_04.jpg",
+      "label": 0,
+      "type": "telegram",
+      "seed": 579068,
+      "base": {
+        "name": "Danish Ali",
+        "roll": "CS-2024-627",
+        "marks": "90",
+        "grade": "A",
+        "course": "Software Engineering",
+        "cert_seed": 579068
+      },
+      "detail": {
+        "transform": {
+          "max_edge": 1280,
+          "scale_applied": 0.9143
+        }
+      },
+      "save_quality": 82,
+      "saver": "pil",
+      "shape_hw": [
+        914,
+        1280
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_telegram_05.jpg",
+      "label": 0,
+      "type": "telegram",
+      "seed": 579085,
+      "base": {
+        "name": "Hamza Sheikh",
+        "roll": "CS-2024-791",
+        "marks": "82",
+        "grade": "B",
+        "course": "Data Structures",
+        "cert_seed": 579085
+      },
+      "detail": {
+        "transform": {
+          "max_edge": 1280,
+          "scale_applied": 0.9143
+        }
+      },
+      "save_quality": 82,
+      "saver": "pil",
+      "shape_hw": [
+        914,
+        1280
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_screenshot_01.jpg",
+      "label": 0,
+      "type": "screenshot",
+      "seed": 580017,
+      "base": {
+        "name": "Hamza Sheikh",
+        "roll": "CS-2024-824",
+        "marks": "66",
+        "grade": "C",
+        "course": "Database Systems",
+        "cert_seed": 580017
+      },
+      "detail": {
+        "transform": {
+          "scale": 0.6,
+          "margin_xy": [
+            50,
+            100
+          ],
+          "canvas": "white 255"
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        800,
+        940
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_screenshot_02.jpg",
+      "label": 0,
+      "type": "screenshot",
+      "seed": 580034,
+      "base": {
+        "name": "Areeba Khan",
+        "roll": "CS-2024-609",
+        "marks": "78",
+        "grade": "B",
+        "course": "Database Systems",
+        "cert_seed": 580034
+      },
+      "detail": {
+        "transform": {
+          "scale": 1.4,
+          "margin_xy": [
+            50,
+            100
+          ],
+          "canvas": "white 255"
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1600,
+        2060
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_screenshot_03.jpg",
+      "label": 0,
+      "type": "screenshot",
+      "seed": 580051,
+      "base": {
+        "name": "Zainab Tariq",
+        "roll": "CS-2024-588",
+        "marks": "93",
+        "grade": "A",
+        "course": "Database Systems",
+        "cert_seed": 580051
+      },
+      "detail": {
+        "transform": {
+          "scale": 0.6,
+          "margin_xy": [
+            50,
+            100
+          ],
+          "canvas": "white 255"
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        800,
+        940
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_screenshot_04.jpg",
+      "label": 0,
+      "type": "screenshot",
+      "seed": 580068,
+      "base": {
+        "name": "Areeba Khan",
+        "roll": "CS-2024-994",
+        "marks": "55",
+        "grade": "C",
+        "course": "Operating Systems",
+        "cert_seed": 580068
+      },
+      "detail": {
+        "transform": {
+          "scale": 1.4,
+          "margin_xy": [
+            50,
+            100
+          ],
+          "canvas": "white 255"
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        1600,
+        2060
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_screenshot_05.jpg",
+      "label": 0,
+      "type": "screenshot",
+      "seed": 580085,
+      "base": {
+        "name": "Areeba Khan",
+        "roll": "CS-2024-732",
+        "marks": "74",
+        "grade": "B",
+        "course": "Database Systems",
+        "cert_seed": 580085
+      },
+      "detail": {
+        "transform": {
+          "scale": 0.6,
+          "margin_xy": [
+            50,
+            100
+          ],
+          "canvas": "white 255"
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        800,
+        940
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_photo_01.jpg",
+      "label": 0,
+      "type": "photo",
+      "seed": 581017,
+      "base": {
+        "name": "Shahid Mehmood",
+        "roll": "CS-2024-850",
+        "marks": "91",
+        "grade": "A",
+        "course": "Data Structures",
+        "cert_seed": 581017
+      },
+      "detail": {
+        "transform": {
+          "fn": "src.certificate.make_photo_like"
+        }
+      },
+      "save_quality": 82,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_photo_02.jpg",
+      "label": 0,
+      "type": "photo",
+      "seed": 581034,
+      "base": {
+        "name": "Iqra Bibi",
+        "roll": "CS-2024-101",
+        "marks": "75",
+        "grade": "B",
+        "course": "Operating Systems",
+        "cert_seed": 581034
+      },
+      "detail": {
+        "transform": {
+          "fn": "src.certificate.make_photo_like"
+        }
+      },
+      "save_quality": 82,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_photo_03.jpg",
+      "label": 0,
+      "type": "photo",
+      "seed": 581051,
+      "base": {
+        "name": "Shahid Mehmood",
+        "roll": "CS-2024-004",
+        "marks": "68",
+        "grade": "C",
+        "course": "Computer Networks",
+        "cert_seed": 581051
+      },
+      "detail": {
+        "transform": {
+          "fn": "src.certificate.make_photo_like"
+        }
+      },
+      "save_quality": 82,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_photo_04.jpg",
+      "label": 0,
+      "type": "photo",
+      "seed": 581068,
+      "base": {
+        "name": "Zainab Tariq",
+        "roll": "CS-2024-143",
+        "marks": "89",
+        "grade": "A",
+        "course": "Database Systems",
+        "cert_seed": 581068
+      },
+      "detail": {
+        "transform": {
+          "fn": "src.certificate.make_photo_like"
+        }
+      },
+      "save_quality": 82,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_photo_05.jpg",
+      "label": 0,
+      "type": "photo",
+      "seed": 581085,
+      "base": {
+        "name": "Sana Tariq",
+        "roll": "CS-2024-138",
+        "marks": "84",
+        "grade": "B",
+        "course": "Data Structures",
+        "cert_seed": 581085
+      },
+      "detail": {
+        "transform": {
+          "fn": "src.certificate.make_photo_like"
+        }
+      },
+      "save_quality": 82,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_recompressed_01.jpg",
+      "label": 0,
+      "type": "recompressed",
+      "seed": 582017,
+      "base": {
+        "name": "Shahid Mehmood",
+        "roll": "CS-2024-722",
+        "marks": "65",
+        "grade": "C",
+        "course": "Computer Networks",
+        "cert_seed": 582017
+      },
+      "detail": {
+        "transform": {
+          "double_jpeg": "q85 roundtrip -> save q75"
+        }
+      },
+      "save_quality": 75,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_recompressed_02.jpg",
+      "label": 0,
+      "type": "recompressed",
+      "seed": 582034,
+      "base": {
+        "name": "Zainab Tariq",
+        "roll": "CS-2024-109",
+        "marks": "65",
+        "grade": "C",
+        "course": "Software Engineering",
+        "cert_seed": 582034
+      },
+      "detail": {
+        "transform": {
+          "double_jpeg": "q85 roundtrip -> save q75"
+        }
+      },
+      "save_quality": 75,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_recompressed_03.jpg",
+      "label": 0,
+      "type": "recompressed",
+      "seed": 582051,
+      "base": {
+        "name": "Sana Tariq",
+        "roll": "CS-2024-635",
+        "marks": "71",
+        "grade": "B",
+        "course": "Operating Systems",
+        "cert_seed": 582051
+      },
+      "detail": {
+        "transform": {
+          "double_jpeg": "q85 roundtrip -> save q75"
+        }
+      },
+      "save_quality": 75,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_recompressed_04.jpg",
+      "label": 0,
+      "type": "recompressed",
+      "seed": 582068,
+      "base": {
+        "name": "Shahid Mehmood",
+        "roll": "CS-2024-087",
+        "marks": "94",
+        "grade": "A",
+        "course": "Software Engineering",
+        "cert_seed": 582068
+      },
+      "detail": {
+        "transform": {
+          "double_jpeg": "q85 roundtrip -> save q75"
+        }
+      },
+      "save_quality": 75,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_recompressed_05.jpg",
+      "label": 0,
+      "type": "recompressed",
+      "seed": 582085,
+      "base": {
+        "name": "Waqas Ahmad",
+        "roll": "CS-2024-393",
+        "marks": "66",
+        "grade": "C",
+        "course": "Operating Systems",
+        "cert_seed": 582085
+      },
+      "detail": {
+        "transform": {
+          "double_jpeg": "q85 roundtrip -> save q75"
+        }
+      },
+      "save_quality": 75,
+      "saver": "cv2",
+      "shape_hw": [
+        1000,
+        1400
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_resized_01.jpg",
+      "label": 0,
+      "type": "resized",
+      "seed": 583017,
+      "base": {
+        "name": "Zainab Tariq",
+        "roll": "CS-2024-740",
+        "marks": "82",
+        "grade": "B",
+        "course": "Software Engineering",
+        "cert_seed": 583017
+      },
+      "detail": {
+        "transform": {
+          "scale": 0.5
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        500,
+        700
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_resized_02.jpg",
+      "label": 0,
+      "type": "resized",
+      "seed": 583034,
+      "base": {
+        "name": "Zainab Tariq",
+        "roll": "CS-2024-800",
+        "marks": "90",
+        "grade": "A",
+        "course": "Computer Networks",
+        "cert_seed": 583034
+      },
+      "detail": {
+        "transform": {
+          "scale": 0.5
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        500,
+        700
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_resized_03.jpg",
+      "label": 0,
+      "type": "resized",
+      "seed": 583051,
+      "base": {
+        "name": "Ahmed Raza",
+        "roll": "CS-2024-035",
+        "marks": "85",
+        "grade": "A",
+        "course": "Operating Systems",
+        "cert_seed": 583051
+      },
+      "detail": {
+        "transform": {
+          "scale": 0.5
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        500,
+        700
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_resized_04.jpg",
+      "label": 0,
+      "type": "resized",
+      "seed": 583068,
+      "base": {
+        "name": "Hassan Raza",
+        "roll": "CS-2024-923",
+        "marks": "83",
+        "grade": "B",
+        "course": "Database Systems",
+        "cert_seed": 583068
+      },
+      "detail": {
+        "transform": {
+          "scale": 0.5
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        500,
+        700
+      ]
+    },
+    {
+      "file": "samples_hard2/genuine/h2g_resized_05.jpg",
+      "label": 0,
+      "type": "resized",
+      "seed": 583085,
+      "base": {
+        "name": "Areeba Khan",
+        "roll": "CS-2024-696",
+        "marks": "63",
+        "grade": "C",
+        "course": "Data Structures",
+        "cert_seed": 583085
+      },
+      "detail": {
+        "transform": {
+          "scale": 0.5
+        }
+      },
+      "save_quality": 90,
+      "saver": "cv2",
+      "shape_hw": [
+        500,
+        700
+      ]
+    }
+  ]
+}
